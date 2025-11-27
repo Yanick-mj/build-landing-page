@@ -60,11 +60,11 @@ export function HowItWorksSection() {
   ]
 
   return (
-    <section id="comment-ca-marche" className="py-20 scroll-mt-20 bg-[#F5F5F3]">
-      <div className="container mx-auto px-4">
+    <section id="comment-ca-marche" className="py-12 scroll-mt-20 bg-[#F5F5F3] sm:py-16 md:py-20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cards Container */}
         <div
-          className="mb-16 grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-start"
+          className="mb-12 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 md:gap-6 lg:mb-16 lg:grid-cols-3 lg:items-start"
           onMouseLeave={() => setOpenIndex(0)}
         >
           {steps.map((step, index) => {
@@ -75,7 +75,8 @@ export function HowItWorksSection() {
               <div
                 key={index}
                 onMouseEnter={() => setOpenIndex(index)}
-                className="relative flex cursor-pointer flex-col overflow-hidden rounded-3xl bg-white"
+                onClick={() => setOpenIndex(index)}
+                className="relative flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-white sm:rounded-3xl"
                 style={{
                   transition: "box-shadow 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)",
                   boxShadow: isOpen
@@ -83,18 +84,18 @@ export function HowItWorksSection() {
                     : "0 2px 10px rgba(0,0,0,0.04)",
                 }}
               >
-                <div className="flex h-full flex-col p-6 lg:p-8">
+                <div className="flex h-full flex-col p-5 sm:p-6 md:p-6 lg:p-8">
                   {/* Icon */}
-                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-black">
-                    <Icon className="h-8 w-8 text-white" />
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-black sm:mb-6 sm:h-16 sm:w-16 sm:rounded-2xl">
+                    <Icon className="h-6 w-6 text-white sm:h-8 sm:w-8" />
                   </div>
 
                   {/* Number */}
                   <div
-                    className={`mb-4 h-24 transition-all duration-500 ease-in-out ${
+                    className={`mb-3 h-16 transition-all duration-500 ease-in-out sm:mb-4 sm:h-20 md:h-24 ${
                       isOpen
-                        ? "text-6xl font-bold opacity-[0.12]"
-                        : "text-8xl font-bold opacity-[0.08]"
+                        ? "text-4xl font-bold opacity-[0.12] sm:text-5xl md:text-6xl"
+                        : "text-6xl font-bold opacity-[0.08] sm:text-7xl md:text-8xl"
                     }`}
                   >
                     {step.number}
@@ -103,7 +104,9 @@ export function HowItWorksSection() {
                   {/* Title */}
                   <h3
                     className={`mb-2 font-bold text-foreground transition-all duration-500 ease-in-out ${
-                      isOpen ? "text-3xl lg:text-4xl" : "text-2xl"
+                      isOpen
+                        ? "text-2xl sm:text-3xl md:text-3xl lg:text-4xl"
+                        : "text-xl sm:text-2xl"
                     }`}
                   >
                     {step.title}
@@ -111,9 +114,9 @@ export function HowItWorksSection() {
 
                   {/* Subtitle - visible only when open */}
                   <div
-                    className={`text-xl text-gray-600 transition-all duration-500 ease-in-out ${
+                    className={`text-base text-gray-600 transition-all duration-500 ease-in-out sm:text-lg md:text-xl ${
                       isOpen
-                        ? "mb-4 opacity-100 delay-150"
+                        ? "mb-3 opacity-100 delay-150 sm:mb-4"
                         : "mb-0 h-0 overflow-hidden opacity-0 delay-0"
                     }`}
                   >
@@ -122,9 +125,9 @@ export function HowItWorksSection() {
 
                   {/* Description - fade in when open */}
                   <p
-                    className={`text-lg text-gray-600 transition-all duration-500 ease-in-out ${
+                    className={`text-sm text-gray-600 transition-all duration-500 ease-in-out sm:text-base md:text-lg ${
                       isOpen
-                        ? "mb-6 opacity-100 delay-[250ms]"
+                        ? "mb-4 opacity-100 delay-[250ms] sm:mb-5 md:mb-6"
                         : "mb-0 h-0 overflow-hidden opacity-0 delay-0"
                     }`}
                   >
@@ -133,7 +136,7 @@ export function HowItWorksSection() {
 
                   {/* Details List - slide in sequentially */}
                   <ul
-                    className={`space-y-3 transition-all duration-500 ease-in-out ${
+                    className={`space-y-2 transition-all duration-500 ease-in-out sm:space-y-3 ${
                       isOpen
                         ? "opacity-100 delay-300"
                         : "h-0 overflow-hidden opacity-0 delay-0"
@@ -142,7 +145,7 @@ export function HowItWorksSection() {
                     {step.details.map((detail, detailIndex) => (
                       <li
                         key={detailIndex}
-                        className="flex items-start gap-3"
+                        className="flex items-start gap-2 sm:gap-3"
                         style={{
                           animation: isOpen
                             ? `slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${
@@ -151,8 +154,8 @@ export function HowItWorksSection() {
                             : "none",
                         }}
                       >
-                        <div className="mt-2 h-1 w-1 rounded-full bg-black" />
-                        <span className="text-base text-gray-600">{detail}</span>
+                        <div className="mt-1.5 h-1 w-1 rounded-full bg-black sm:mt-2" />
+                        <span className="text-sm text-gray-600 sm:text-base">{detail}</span>
                       </li>
                     ))}
                   </ul>
@@ -161,19 +164,19 @@ export function HowItWorksSection() {
                   <div
                     className={`mt-auto transition-all duration-500 ease-in-out ${
                       isOpen
-                        ? "pt-6 opacity-100 delay-[600ms]"
+                        ? "pt-4 opacity-100 delay-[600ms] sm:pt-5 md:pt-6"
                         : "h-0 overflow-hidden opacity-0 delay-0"
                     }`}
                   >
-                    <span className="text-sm font-medium text-gray-500">
+                    <span className="text-xs font-medium text-gray-500 sm:text-sm">
                       Étape {index + 1} / {steps.length}
                     </span>
                   </div>
 
                   {/* Arrow hint - visible only when closed */}
                   {!isOpen && (
-                    <div className="mt-auto pt-4">
-                      <div className="text-2xl text-gray-400">→</div>
+                    <div className="mt-auto pt-3 sm:pt-4">
+                      <div className="text-xl text-gray-400 sm:text-2xl">→</div>
                     </div>
                   )}
                 </div>
